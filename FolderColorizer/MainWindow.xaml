@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:FolderColorizer.Controls"
         Title="Folder Colorizer Studio"
-        Width="820" Height="620"
-        MinWidth="760" MinHeight="560"
+        Width="840" Height="640"
+        MinWidth="780" MinHeight="600"
         WindowStyle="None"
         AllowsTransparency="True"
         ResizeMode="CanResizeWithGrip"
@@ -142,10 +142,10 @@
                     </Grid>
 
                     <!-- HSV Color Wheel -->
-                    <controls:HsvColorWheel x:Name="ColorWheel" Grid.Row="1" HorizontalAlignment="Center" Margin="0,2,0,10"/>
+                    <controls:HsvColorWheel x:Name="ColorWheel" Grid.Row="1" HorizontalAlignment="Center" Margin="0,0,0,8"/>
 
                     <!-- Brightness Slider -->
-                    <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                    <StackPanel Grid.Row="2" Margin="0,0,0,8">
                         <Grid>
                             <TextBlock Text="Kecerahan" FontSize="11.5" Foreground="{StaticResource TextSecondary}"/>
                             <TextBlock x:Name="BrightnessValueText" Text="74%" FontSize="11.5"
@@ -190,12 +190,40 @@
                     </Grid.RowDefinitions>
 
                     <Grid Grid.Row="0" Margin="0,0,0,10">
-                        <TextBlock Text="Palet Warna (Klik untuk pilih, klik kanan untuk hapus)"
-                                   FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                        <Button Content="Import FC2" Style="{StaticResource ModernButton}"
-                                HorizontalAlignment="Right" Padding="9,4" FontSize="11.5"
-                                Click="ImportLegacyPalette_Click"
-                                ToolTip="Import warna dari %APPDATA%\FolderColorize\colors.txt"/>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,8">
+                            <TextBlock Text="Palet Warna (Klik pilih • Klik kanan hapus)"
+                                       FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Button Content="Import FC2" Style="{StaticResource ModernButton}"
+                                    HorizontalAlignment="Right" Padding="8,3" FontSize="11"
+                                    Click="ImportLegacyPalette_Click"
+                                    ToolTip="Import warna dari %APPDATA%\FolderColorize\colors.txt"/>
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="PaletteTemplateComboBox" Grid.Column="0" SelectedIndex="4"
+                                      Background="#2B2F3A" Foreground="Black" FontSize="11.5" Margin="0,0,6,0"
+                                      ToolTip="Pilih template palet warna dari Soft Pastel sampai Ultra Kontras">
+                                <ComboBoxItem Content="Soft Pastel"/>
+                                <ComboBoxItem Content="Modern Balanced"/>
+                                <ComboBoxItem Content="Vibrant Cerah"/>
+                                <ComboBoxItem Content="Ultra Kontras (FTTH)"/>
+                                <ComboBoxItem Content="Lengkap (Soft → Kontras)"/>
+                            </ComboBox>
+                            <Button Grid.Column="1" Content="Ganti Palet" Style="{StaticResource ModernButton}"
+                                    Padding="9,4" FontSize="11" Margin="0,0,6,0" Click="ApplyPaletteTemplate_Click"
+                                    ToolTip="Ganti seluruh palet dengan template yang dipilih"/>
+                            <Button Grid.Column="2" Content="+ Gabung" Style="{StaticResource ModernButton}"
+                                    Padding="9,4" FontSize="11" Click="MergePaletteTemplate_Click"
+                                    ToolTip="Tambahkan warna template ke palet Anda saat ini tanpa menghapus warna lama"/>
+                        </Grid>
                     </Grid>
 
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">

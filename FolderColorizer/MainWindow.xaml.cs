@@ -388,6 +388,41 @@ public partial class MainWindow : Window
             : "Semua warna dari Folder Colorizer 2 sudah ada di palet.";
     }
 
+    private string SelectedTemplateName =>
+        (PaletteTemplateComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Modern Balanced";
+
+    private void ApplyPaletteTemplate_Click(object sender, RoutedEventArgs e)
+    {
+        string templateName = SelectedTemplateName;
+        var items = PaletteRepository.GetTemplate(templateName);
+        _presets.Clear();
+        foreach (var item in items)
+            _presets.Add(item);
+
+        SavePaletteAndSyncMenu();
+        FooterStatusText.Text = $"Template '{templateName}' ({items.Count} warna) diterapkan & disinkronkan ke menu klik kanan!";
+    }
+
+    private void MergePaletteTemplate_Click(object sender, RoutedEventArgs e)
+    {
+        string templateName = SelectedTemplateName;
+        var items = PaletteRepository.GetTemplate(templateName);
+        int added = 0;
+        foreach (var item in items)
+        {
+            if (!_presets.Any(p => p.Name.Equals(item.Name, StringComparison.OrdinalIgnoreCase)))
+            {
+                _presets.Add(item);
+                added++;
+            }
+        }
+
+        SavePaletteAndSyncMenu();
+        FooterStatusText.Text = added > 0
+            ? $"Berhasil menambahkan {added} warna dari template '{templateName}' ke palet Anda!"
+            : $"Semua warna dari template '{templateName}' sudah ada di palet Anda.";
+    }
+
     private void ToggleContextMenu_Click(object sender, RoutedEventArgs e)
     {
         try
