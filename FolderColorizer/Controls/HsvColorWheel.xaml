@@ -1,0 +1,23 @@
+<UserControl x:Class="FolderColorizer.Controls.HsvColorWheel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="210" Height="210">
+    <Grid x:Name="WheelCanvas"
+          Background="Transparent"
+          MouseLeftButtonDown="WheelCanvas_MouseLeftButtonDown"
+          MouseMove="WheelCanvas_MouseMove"
+          MouseLeftButtonUp="WheelCanvas_MouseLeftButtonUp"
+          Cursor="Cross">
+        <Image x:Name="WheelImage" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <Canvas IsHitTestVisible="False">
+            <Ellipse x:Name="SelectorRing"
+                     Width="16" Height="16"
+                     Stroke="White" StrokeThickness="2.5"
+                     Canvas.Left="97" Canvas.Top="97">
+                <Ellipse.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="4" ShadowDepth="0" Opacity="0.85"/>
+                </Ellipse.Effect>
+            </Ellipse>
+        </Canvas>
+    </Grid>
+</UserControl>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyName>FolderColorizer</AssemblyName>
+    <RootNamespace>FolderColorizer</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Folder Colorizer Studio</Product>
+    <Authors>Syaiful Wachid</Authors>
+    <Company>SWD Soft Developer</Company>
+    <Copyright>Copyright © 2026 Syaiful Wachid — SWD Soft Developer</Copyright>
+    <PackageProjectUrl>https://syaifulwachid.github.io/Production-Landing-Page-FTTH-Design-Planner-v3.6.9/#ekosistem</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/syaifulwachid</RepositoryUrl>
+    <Description>Modern C# WPF Folder Colorizer for Windows Explorer &amp; OneCommander by Syaiful Wachid (Lead Founder, SWD Soft Developer)</Description>
+  </PropertyGroup>
+
+</Project>

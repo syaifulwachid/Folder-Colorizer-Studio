@@ -1,0 +1,69 @@
+{
+  "app": {
+    "name": "Folder Colorizer Studio",
+    "version": "1.0.0",
+    "publisher": "SWD Soft Developer",
+    "main_executable": "FolderColorizer.exe",
+    "install_dir": "{LocalAppData}\\Programs\\{AppName}",
+    "require_admin": false,
+    "mutex": "FolderColorizerStudio_GlobalMutex"
+  },
+  "package": {
+    "mode": "offline",
+    "source_dir": "{RecipeDir}/publish",
+    "output_dir": "{RecipeDir}/installer",
+    "output_filename": "FolderColorizerStudioSetup.exe",
+    "deduplicate": true,
+    "excludes": [
+      "*.pdb"
+    ]
+  },
+  "ui": {
+    "title": "Folder Colorizer Studio v{AppVersion} Setup",
+    "accent_primary": "#1ABC9C",
+    "accent_glow": "#3B82F6",
+    "dark_glass": true,
+    "default_language": "id",
+    "icon_path": "{RecipeDir}/app.ico",
+    "wizard_style": "modern",
+    "show_license": true,
+    "license_text": "PERJANJIAN LISENSI PENGGUNA FOLDER COLORIZER STUDIO\n\nPengembang: Syaiful Wachid (Lead Founder — SWD Soft Developer)\nWebsite Ekosistem: https://syaifulwachid.github.io/Production-Landing-Page-FTTH-Design-Planner-v3.6.9/#ekosistem\nKontak: syaiful.wachid@gmail.com | WA/Telegram: 082230696953\n\n1. HAK PENGGUNAAN:\nFolder Colorizer Studio adalah aplikasi desktop Windows gratis dan bebas telemetri dari SWD Soft Developer untuk mewarnai ikon folder di Windows Explorer & OneCommander secara instan.\n\n2. KOMPATIBILITAS:\nDirancang kompatibel dengan Windows Explorer, OneCommander, FTTH Pipeline Master, serta folder lama hasil Folder Colorizer 2.\n\n3. EKOSISTEM PRODUK PRO SWD SOFT DEVELOPER:\nTemukan juga solusi profesional kami lainnya: FTTH Design Planner v3.6.9, KMZ To HPDB & BOQ Converter v4.5 PRO, dan RadialMenu Setup v1.39.0 di website resmi kami.\n\nPilih 'Saya menyetujui ketentuan lisensi ini' untuk melanjutkan pemasangan."
+  },
+  "security": {
+    "anti_debug": false,
+    "anti_tamper": true,
+    "block_procmon": false,
+    "encrypt_payload": true
+  },
+  "shortcuts": {
+    "desktop": true,
+    "start_menu": true
+  },
+  "prerequisites": {
+    "dotnet_desktop": "9.0",
+    "vc_redist_x64": false,
+    "webview2": false
+  },
+  "actions": {
+    "pre_install": [
+      {
+        "description": "Menutup Folder Colorizer Studio jika sedang berjalan",
+        "executable": "cmd.exe",
+        "arguments": "/c taskkill /f /im FolderColorizer.exe > nul 2>&1",
+        "wait_for_exit": true,
+        "run_hidden": true,
+        "ignore_errors": true
+      }
+    ],
+    "post_install": [
+      {
+        "description": "Memasang menu klik kanan 'Colorize! (Studio)' di Windows Explorer",
+        "executable": "{InstallDir}\\FolderColorizer.exe",
+        "arguments": "--register-menu",
+        "wait_for_exit": true,
+        "run_hidden": true,
+        "ignore_errors": true
+      }
+    ]
+  }
+}

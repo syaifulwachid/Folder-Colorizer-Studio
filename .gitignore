@@ -1,0 +1,13 @@
+# Build outputs & binaries
+**/bin/
+**/obj/
+**/publish/
+**/installer/*.exe
+
+# IDE & OS
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
