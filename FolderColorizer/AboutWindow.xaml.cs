@@ -32,6 +32,12 @@ public partial class AboutWindow : Window
         Close();
     }
 
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState == MouseButtonState.Pressed)
+            DragMove();
+    }
+
     public static void LaunchUrl(string url)
     {
         try

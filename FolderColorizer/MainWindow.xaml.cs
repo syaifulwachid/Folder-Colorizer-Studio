@@ -477,6 +477,22 @@ public partial class MainWindow : Window
         about.ShowDialog();
     }
 
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState == MouseButtonState.Pressed)
+            DragMove();
+    }
+
+    private void MinimizeWindow_Click(object sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState.Minimized;
+    }
+
+    private void CloseWindow_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
     private void EnableOneCommander_Click(object sender, RoutedEventArgs e)
     {
         var confirm = MessageBox.Show(

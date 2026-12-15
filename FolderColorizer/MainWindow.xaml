@@ -3,25 +3,68 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:FolderColorizer.Controls"
         Title="Folder Colorizer Studio"
-        Width="780" Height="560"
-        MinWidth="720" MinHeight="520"
-        Background="{StaticResource BgPrimary}"
+        Width="820" Height="620"
+        MinWidth="760" MinHeight="560"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="CanResizeWithGrip"
+        Background="Transparent"
         Foreground="{StaticResource TextPrimary}"
         WindowStartupLocation="CenterScreen"
         AllowDrop="True"
         Drop="Window_Drop"
         DragOver="Window_DragOver">
 
-    <Grid Margin="18">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Border Margin="10" CornerRadius="14" Background="{StaticResource BgPrimary}"
+            BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="2" Opacity="0.45" Color="#000000"/>
+        </Border.Effect>
 
-        <!-- Header & Target Folders Bar -->
-        <Border Grid.Row="0" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}"
-                BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,14">
+        <Grid Margin="16,12,16,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Custom Draggable Rounded Title Bar -->
+            <Grid Grid.Row="0" Margin="0,0,0,12" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="22" Height="22" CornerRadius="6" Background="#1ABC9C" Margin="0,0,9,0">
+                        <TextBlock Text="FC" FontSize="10" FontWeight="Bold" Foreground="#0F172A"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Folder Colorizer Studio" FontSize="13.5" FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                    <Border Margin="8,0,0,0" CornerRadius="4" Padding="6,1.5" Background="#164E63" VerticalAlignment="Center">
+                        <TextBlock Text="v1.0.0 • GRATIS" FontSize="10" FontWeight="SemiBold" Foreground="#67E8F9"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="🌐 Ekosistem SWD" Style="{StaticResource ModernButton}"
+                            Padding="9,4" FontSize="11" Margin="0,0,6,0" Click="OpenEcosystemWebsite_Click"
+                            ToolTip="Kunjungi Website Resmi &amp; Ekosistem Produk PRO SWD Soft Developer"/>
+                    <Button Content="Profil &amp; Produk PRO" Style="{StaticResource PrimaryButton}"
+                            Padding="10,4" FontSize="11" Margin="0,0,10,0" Click="OpenAbout_Click"
+                            ToolTip="Tentang Syaiful Wachid — Lead Founder SWD Soft Developer"/>
+                    <Button Content="─" Style="{StaticResource TitleBarButton}" Click="MinimizeWindow_Click"
+                            Margin="0,0,4,0" ToolTip="Minimize"/>
+                    <Button Content="✕" Style="{StaticResource TitleBarCloseButton}" Click="CloseWindow_Click"
+                            ToolTip="Tutup"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Header & Target Folders Bar -->
+            <Border Grid.Row="1" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,14">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -49,7 +92,7 @@
         </Border>
 
         <!-- Main Content: Left Color Picker + Preview | Right Palette Library -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="320"/>
                 <ColumnDefinition Width="14"/>
@@ -216,8 +259,8 @@
             </Border>
         </Grid>
 
-        <!-- Footer Status Bar -->
-        <Grid Grid.Row="2" Margin="0,12,0,0">
+        <!-- Footer Status Bar (Full Width, Unobstructed) -->
+        <Grid Grid.Row="3" Margin="2,10,2,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -225,15 +268,10 @@
             <TextBlock x:Name="FooterStatusText" Grid.Column="0"
                        Text="Siap. Kompatibel penuh dengan Windows Explorer, OneCommander &amp; FTTH Pipeline Master."
                        FontSize="11.5" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"
-                       TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Content="🌐 Ekosistem SWD" Style="{StaticResource ModernButton}"
-                        Padding="8,3" FontSize="11" Margin="0,0,6,0" Click="OpenEcosystemWebsite_Click"
-                        ToolTip="Kunjungi Website Resmi &amp; Ekosistem Produk PRO SWD Soft Developer"/>
-                <Button Content="Profil Pengembang &amp; Produk PRO" Style="{StaticResource PrimaryButton}"
-                        Padding="9,3" FontSize="11" Click="OpenAbout_Click"
-                        ToolTip="Tentang Syaiful Wachid — Lead Founder SWD Soft Developer"/>
-            </StackPanel>
+                       TextTrimming="CharacterEllipsis" Margin="0,0,16,0"/>
+            <TextBlock Grid.Column="1" Text="SWD Soft Developer • C# .NET 9"
+                       FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
         </Grid>
     </Grid>
+    </Border>
 </Window>
