@@ -32,6 +32,7 @@ public static class ContextMenuRegistrar
             ?? throw new InvalidOperationException("Tidak dapat menentukan lokasi executable.");
 
         Directory.CreateDirectory(SwatchesDir);
+        CleanupOldSwatches();
         Unregister();
 
         string rootIcon = $"\"{exePath}\",0";
@@ -52,7 +53,8 @@ public static class ContextMenuRegistrar
         int idx = 0;
         foreach (var preset in presets.Take(14))
         {
-            string swatchPath = Path.Combine(SwatchesDir, $"swatch_{idx:D2}.ico");
+            // Unique color-stamped filename so Windows Explorer & OneCommander never serve stale cached bullet icons
+            string swatchPath = Path.Combine(SwatchesDir, $"swatch_{idx:D2}_{preset.R:X2}{preset.G:X2}{preset.B:X2}.ico");
             MultiResIcoWriter.SaveColorSwatchIcon(preset.WpfColor, swatchPath);
 
             CreateNestedItem(
@@ -82,6 +84,28 @@ public static class ContextMenuRegistrar
             rootIcon,
             $"\"{exePath}\" \"%1\"",
             commandFlags: 0);
+
+        // Notify Windows Shell immediately that context menu verbs & swatch icons were updated
+        NativeMethods.SHChangeNotify(
+            NativeMethods.SHCNE_ASSOCCHANGED,
+            NativeMethods.SHCNF_FLUSHNOWAIT,
+            IntPtr.Zero,
+            IntPtr.Zero);
+    }
+
+    private static void CleanupOldSwatches()
+    {
+        try
+        {
+            if (!Directory.Exists(SwatchesDir))
+                return;
+
+            foreach (string file in Directory.GetFiles(SwatchesDir, "swatch_*.ico"))
+            {
+                try { File.Delete(file); } catch { }
+            }
+        }
+        catch { }
     }
 
     public static void Unregister()
