@@ -2,6 +2,10 @@
 
 Utilitas desktop Windows gratis (C# .NET 9 + WPF) untuk mewarnai ikon folder secara instan di **Windows Explorer** dan **OneCommander**, dikembangkan oleh **Syaiful Wachid** (*Lead Founder — SWD Soft Developer*).
 
+## Download Installer (Gratis / Freeware)
+- **Windows Installer (`FolderColorizerStudioSetup.exe`):** [Download via Google Drive](https://drive.google.com/file/d/1gOuWvOdQbm1DGTEfaqqlJCljUNWbW6jC/view?usp=drivesdk)
+- **SHA-256:** `a78d3c847a3d9f09767cc301d50f7b5c7ca66f9fff7dc8f50987b9584a6ad96a`
+
 ## Fitur Utama
 - **3 Gaya Ikon Folder:** Flat Modern (Horizontal), Fluent Rounded (Win 11), dan Windows System.
 - **Kompatibel Windows Explorer & OneCommander:** Mendukung mode native `desktop.ini` (`(Windows)` + `Windows Default`) sekaligus sinkronisasi PNG (`Dark` / `Light` + cache ukuran).
